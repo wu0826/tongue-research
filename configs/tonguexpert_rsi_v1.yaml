@@ -1,0 +1,65 @@
+scope: tonguexpert_rsi
+training_enabled: true
+baseline_config: configs/tongue_features.yaml
+cohort_manifest: data/independent_equal_v1/TonguExpertDatabase.csv
+cohort_metadata: data/independent_equal_v1/metadata.json
+data_dir: data/tonguexpert_rsi_v1
+output_dir: outputs/tonguexpert_rsi_v1
+historical_output: outputs/independent_formal336_v1
+source: TonguExpertDatabase
+seed: 42
+confirmation_seeds: [42, 43, 44]
+models: [vit_b_16, resnet50, efficientnet_v2_s, convnext_tiny]
+search_model: convnext_tiny
+folds: 3
+expected_counts: {train: 1284, val: 143, test: 159}
+preprocessing:
+  image_size: [336, 336]
+  resize_mode: letterbox
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  standardize_color: false
+  augmentations: {flip: true, rotation_degrees: 0, rotation_expand: true}
+training:
+  epochs: 100
+  batch_size: 8
+  precision: bf16
+  backbone_lr: 0.00001
+  head_lr: 0.001
+  weight_decay: 0.0001
+  dropout: 0.1
+  label_smoothing: 0.0
+  ema_decay: 0.0
+  cosine_min_ratio: 0.1
+  grad_clip_norm: 1.0
+  num_workers: 0
+  scheduler_horizon: 100
+  resume_interval: 1
+candidates:
+  A_head_lr: {head_lr: 0.0003}
+  B_weight_decay: {weight_decay: 0.001}
+  C_dropout: {dropout: 0.2}
+  D_smoothing: {label_smoothing: 0.05}
+  E_ema: {ema_decay: 0.999}
+  F_rotation: {rotation_degrees: 5}
+selection:
+  primary: mean_task_accuracy
+  epoch: 100
+  minimum_accuracy_gain: 0.01
+  minimum_winning_folds: 2
+  minimum_macro_f1_gain: 0.0
+  maximum_task_recall_drop: 0.03
+  max_candidates: 8
+  max_combinations: 2
+  confirmation_minimum_winning_seeds: 2
+  confirmation_minimum_accuracy_gain: 0.0
+  tie_break: [macro_f1, candidate_id]
+test:
+  target_accuracy: 0.9
+  checkpoint: fixed_epoch100
+  seed: 42
+  evaluate: [selected_pipeline, same_model_baseline]
+  bootstrap_samples: 2000
+  bootstrap_seed: 20261114
+  selection_uses_test: false

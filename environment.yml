@@ -1,0 +1,15 @@
+name: tongue-research
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy=1.26
+  - pandas=2.2
+  - scikit-learn=1.5
+  - matplotlib=3.9
+  - pillow=11
+  - pyyaml=6.0
+  - tqdm=4.66
+  - pip:
+      - -r requirements.txt

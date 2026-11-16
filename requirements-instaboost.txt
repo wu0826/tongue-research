@@ -1,0 +1,10 @@
+# Optional runtime packages. Install with --no-deps after requirements.txt;
+# upstream instaboostfast declares opencv-python, but this project already uses
+# the mutually exclusive opencv-python-headless distribution of the same cv2 API.
+instaboostfast==0.1.2
+pycocotools==2.0.11
+scikit-image==0.25.2
+Cython==3.1.2
+imageio==2.38.1
+tifffile==2026.3.3
+lazy-loader==0.6

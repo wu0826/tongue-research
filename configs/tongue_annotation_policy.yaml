@@ -1,0 +1,45 @@
+version: 2
+native_namespace: yolo_txt
+native_dictionary: configs/shezhen_native_classes.yaml
+source_dictionary_review_complete: true
+missing_value: -100
+unlisted_class: unknown
+presence_to_severity_mapping: false
+unmatched_prediction_supervision: ignore
+clinical_ontology_review_complete: false
+annotation_completeness_confirmed: false
+native_classes:
+  0: jiankangshe
+  1: botaishe
+  2: hongshe
+  3: zishe
+  4: pangdashe
+  5: shoushe
+  6: hongdianshe
+  7: liewenshe
+  8: chihenshe
+  9: baitaishe
+  10: huangtaishe
+  11: heitaishe
+  12: huataishe
+  13: shenquao
+  14: shenqutu
+  15: gandanao
+  16: gandantu
+  17: piweiao
+  18: xinfeitu
+  19: xinfeiao
+ignored_native_ids: []
+invalid_native_ids: [20, 21]
+cross_source_mapping:
+  coating_color: null
+  body_color: null
+  fissure: null
+  toothmark: null
+notes:
+  - Decode YOLO TXT IDs with its own YAML dictionary, never with the COCO category table.
+  - COCO ID 18 and YOLO ID 18 do not denote the same class.
+  - Native object category is not an image-level absence label.
+  - botaishe retains its source name; peeling is not automatically thin or absent coating.
+  - Healthy tongue does not imply all other features are negative.
+  - Ambiguous anatomical labels remain native categories, without organ-disease interpretation.

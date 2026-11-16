@@ -1,0 +1,63 @@
+scope: mixed_tongue_candidate
+experiment_kind: pilot20
+training_enabled: true
+training_ready: true
+adapter_implemented: true
+baseline_config: configs/tongue_features.yaml
+annotation_policy: configs/tongue_annotation_policy.yaml
+source_feature_manifest: data/mixed_tongue_3000_v1/native_features_yolo_v2.csv
+seed: 42
+manifest_dir: data/mixed_tongue_3000_v1
+manifest: candidate_manifest.csv
+target_train_images: 2700
+target_val_images: 300
+tonguexpert_parent: data/tonguexpert_holdout_v1/all_manifest.csv
+shezhen_registry: outputs/shezhen_audit/image_registry.csv
+preserve_tonguexpert_test_images: 599
+preserve_shezhen_published_test_images: 553
+source_tasks:
+  TonguExpertDatabase: four_categorical_phenotypes
+  shezhen_datasets1: native_detection_auxiliary
+adapter:
+  kind: pooled_feature_positive_set_auxiliary
+  num_queries: 80
+  hidden_dim: 128
+  class_loss_weight: 1.0
+  box_l1_weight: 5.0
+  box_giou_weight: 2.0
+  phenotype_weight: 1.0
+  native_weight: 1.0
+preprocessing:
+  image_size: [224, 224]
+  resize_mode: letterbox
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  standardize_color: false
+  augmentations:
+    flip: true
+    rotation_degrees: 0
+training:
+  epochs: 20
+  warmup_epochs: 5
+  cosine_min_ratio: 0.1
+  resume_interval: 1
+  batch_size: 8
+  min_batch_size: 1
+  precision: auto
+  backbone_lr: 0.00001
+  head_lr: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  num_workers: 0
+output_dir: outputs/mixed_tongue_pilot20_v1
+label_policy:
+  missing: -100
+  unlisted_detection_class: unknown
+  namespace: yolo_txt
+  safe_native_category_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  do_not_map_presence_to_severity: true
+  negatives_require_annotation_protocol_review: true
+required_before_training:
+  - preserve native feature definitions and unknown masks; unmatched queries remain ignored
+  - fresh ImageNet initialization under the locked holdout protocol

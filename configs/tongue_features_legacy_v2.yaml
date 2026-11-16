@@ -1,0 +1,59 @@
+scope: phenotype
+seed: 42
+# Retained only for the existing registry's cross-dataset integrity audit.
+original_config: configs/original_baseline_vit_b16.yaml
+source:
+  dataset_dir: TonguExpertDatabase
+  raw_dir: TongueImage/Raw
+  mask_dir: TongueImage/Mask
+  manual_labels: Phenotypes/L1_Labels_Manual.txt
+  manifest_dir: data/tonguexpert_transfer_v2
+  validation_ratio: 0.1
+  missing_label: NA
+tasks:
+  coating_color:
+    column: labels_tai
+    classes: [white, light_yellow, yellow]
+  body_color:
+    column: labels_zhi
+    classes: [light, regular, dark]
+  fissure:
+    column: labels_fissure
+    classes: [light, severe]
+  toothmark:
+    column: labels_tooth_mk
+    classes: [light, severe]
+models:
+  vit_b_16: weights/vit_b_16-c867db91.pth
+  resnet50: weights/resnet50-11ad3fa6.pth
+  efficientnet_v2_s: weights/efficientnet_v2_s-dd5fe13b.pth
+  convnext_tiny: weights/convnext_tiny-983f1562.pth
+preprocessing:
+  image_size: [224, 224]
+  resize_mode: letterbox
+  normalize: true
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  standardize_color: false
+  augmentations:
+    flip: true
+    rotation_degrees: 5
+    rotation_expand: true
+feature_dim: 128
+dropout: 0.1
+training:
+  phenotype_epochs: 100
+  warmup_epochs: 5
+  batch_size: 8
+  min_batch_size: 1
+  num_workers: 0
+  precision: auto
+  backbone_lr: 0.00001
+  phenotype_head_lr: 0.001
+  weight_decay: 0.0001
+  cosine_min_ratio: 0.1
+  grad_clip_norm: 1.0
+  resume_interval: 5
+reuse_run_dir: outputs/transfer_comparison_v1
+inference_model: convnext_tiny
+output_dir: outputs/tongue_features_v1

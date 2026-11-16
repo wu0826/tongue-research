@@ -1,0 +1,13 @@
+scope: independent_dataset_capacity_assessment
+training_enabled: false
+mixed_config: configs/mixed_tongue_3000.yaml
+shezhen_config: configs/shezhen_audit.yaml
+models: [vit_b_16, resnet50, efficientnet_v2_s, convnext_tiny]
+resolutions: [224, 336]
+baseline_batches: [4]
+candidate_batches: [4, 8]
+source_modes: [tonguexpert, shezhen_native]
+synthetic_optimizer_steps: 3
+precision: auto
+seed: 42
+output_dir: outputs/independent_dataset_assessment_v1

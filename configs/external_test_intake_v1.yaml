@@ -1,0 +1,36 @@
+scope: external_test_intake_plan_only
+output_dir: outputs/external_test_intake_v1
+quarantine_dir: data/external_test_quarantine_v1
+baseline_config: configs/tongue_features.yaml
+protected_manifest: data/tonguexpert_holdout_v1/all_manifest.csv
+protected_metadata: data/tonguexpert_holdout_v1/metadata.json
+near_hash_threshold: 6
+model_evaluation_enabled: false
+training_enabled: false
+adoption_enabled: false
+source_fetch:
+  - id: BUCM_paper
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12099091/fullTextXML
+    format: xml
+  - id: TongueAtlas_record
+    url: https://zenodo.org/api/records/17557646
+    format: json
+  - id: TongueBench_record
+    url: https://zenodo.org/api/records/20701289
+    format: json
+  - id: TongueBench_paper
+    url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13731349/fullTextXML
+    format: xml
+source_review:
+  BUCM_SSCNet:
+    physician_evidence_status: verified_in_original_paper
+    schema_status: incompatible_with_current_four_tasks
+    use_as_current_test: false
+  TongueAtlas4K:
+    physician_evidence_status: qualified_experts_claim_requires_physician_confirmation
+    schema_status: actual_label_file_not_obtained
+    use_as_current_test: false
+  TongueBench:
+    physician_evidence_status: annotation_background_is_not_yet_physician_credential_evidence
+    schema_status: 22_presence_labels_not_current_severity_categories
+    use_as_current_test: false

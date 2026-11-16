@@ -1,0 +1,4 @@
+scope: dataset_comparison
+protocol_config: configs/dataset_comparison_v1.yaml
+group: B
+training_enabled: true

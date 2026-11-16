@@ -1,0 +1,155 @@
+project:
+  name: tongue-diagnosis-research
+  seed: 42
+  framework: pytorch
+
+dataset:
+  root: data
+  split_manifest: data/split_manifest.csv
+  fixed_splits:
+    bmp_image_dir: data/TongeImageDataset-20260322T164129Z-1-001/TongeImageDataset/dataset
+    bmp_mask_dir: data/image_train/mask
+    test_image_dir: data/raw-20260322T164129Z-1-001/raw/test/images
+    test_mask_dir: data/raw-20260322T164129Z-1-001/raw/test/masks
+    test_mask_prefix: mask_
+  image_dir: TongeImageDataset-20260322T164129Z-1-001/TongeImageDataset/dataset
+  mask_dir: image_train/mask
+  test_image_dir: null
+  labels_file: tongue_features.xlsx
+  labels_sheet: "300"
+  image_id_column: filename
+  image_path_column: null
+  mask_path_column: null
+  label_column: 體質
+  split_column: split
+  load_masks: false
+  image_extensions:
+    - .jpg
+    - .jpeg
+    - .png
+    - .bmp
+
+preprocessing:
+  resize_mode: letterbox
+  mask_threshold: 128
+  invert_mask_ids: [bmp_266, bmp_278, bmp_284]
+  image_size:
+    - 224
+    - 224
+  normalize: false
+  standardize_color: false
+  augmentations:
+    flip: true
+    rotation_degrees: 5
+    rotation_expand: true
+    color_jitter:
+      brightness: 0.0
+      contrast: 0.0
+      saturation: 0.0
+      hue: 0.0
+    denoising: false
+    clahe: false
+    instaboost: false
+
+feature_pipeline:
+  mode: original
+  use_mask_guided_module: false
+  use_mask_adapter: false
+
+segmentation:
+  task_type: semantic
+  model_name: transunet
+  dataset:
+    root: .
+    image_dir: data/TongeImageDataset-20260322T164129Z-1-001/TongeImageDataset/dataset
+    mask_dir: data/image_train/mask
+    load_masks: true
+    image_extensions:
+      - .jpg
+      - .jpeg
+      - .png
+      - .bmp
+  semantic_model_name: transunet
+  instance_model_name: yolov11_seg
+  available_semantic_models:
+    - transunet
+    - deeplabv3
+    - segformer
+  available_instance_models:
+    - yolov11_seg
+    - mask_rcnn
+    - solov2
+  in_channels: 3
+  num_classes: 1
+  hidden_dim: 32
+  output_dir: outputs/segmentation
+
+classification:
+  labels_manifest: data/classification_manifest.csv
+  label_map_file: data/classification_label_map.json
+  backbone_name: simple_cnn
+  available_backbones:
+    - tonguenet
+    - convnextv2
+    - efficientnetv2
+  in_channels: 3
+  feature_dim: 128
+  hidden_dim: 32
+  num_constitution_classes: 8
+  num_feature_labels: 12
+  multi_task: true
+  use_class_weights: true
+  labels:
+    sheet: "300"
+    image_id_column: filename
+    primary_label_column: 體質
+    task_type: single_label_multiclass
+    ignore_labels:
+      - x
+    class_names:
+      - 平和
+      - 氣虛
+      - 陽虛
+      - 陰虛
+      - 痰濕
+      - 濕熱
+      - 血瘀
+      - 氣鬱
+    feature_label_type: multi_label_binary
+    feature_label_columns:
+      - 舌紅絳
+      - 舌淡白
+      - 舌紫黯
+      - 無苔
+      - 苔白
+      - 苔黃
+      - 苔薄
+      - 苔厚
+      - 舌體胖大
+      - 舌體瘦癟
+      - 有齒痕
+      - 有裂紋
+  output_dir: outputs/classification
+
+loss:
+  name: asymmetric_loss
+  gamma_neg: 4.0
+  gamma_pos: 1.0
+  clip: 0.05
+  reduction: mean
+
+runtime:
+  torch_num_threads: 1
+  batch_size: 32
+  num_workers: 8
+  epochs: 100
+  device: auto
+  dry_run_only: true
+
+outputs:
+  root: outputs
+
+inference:
+  use_segmentation: true
+  include_retrieval: false
+  include_risk_notice: true

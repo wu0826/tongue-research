@@ -1,0 +1,50 @@
+# Effective configs and every run go to a new output directory; originals stay unchanged.
+seed: 42
+tasks:
+  segmentation:
+    base_config: configs/default.yaml
+    epochs: 10
+    batch_size: 4
+  classification:
+    base_config: configs/original_baseline_vit_b16.yaml
+    epochs: 20
+    batch_size: 8
+variants:
+  baseline: {}
+  denoising:
+    denoising:
+      enabled: true
+      method: nlm_lab_l
+      h: 3.0
+      template_window_size: 7
+      search_window_size: 21
+  clahe:
+    clahe:
+      enabled: true
+      method: lab_l
+      clip_limit: 2.0
+      tile_grid_size: [8, 8]
+  denoising_clahe:
+    denoising:
+      enabled: true
+      method: nlm_lab_l
+      h: 3.0
+      template_window_size: 7
+      search_window_size: 21
+    clahe:
+      enabled: true
+      method: lab_l
+      clip_limit: 2.0
+      tile_grid_size: [8, 8]
+  instaboost:
+    instaboost:
+      enabled: true
+      backend: instaboostfast
+      probability: 0.5
+      scale: [0.95, 1.05]
+      dx: 30
+      dy: 30
+      theta: [-3, 3]
+      heatmap: false
+      min_area_ratio: 0.85
+      max_area_ratio: 1.2

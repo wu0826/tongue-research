@@ -1,0 +1,12 @@
+{
+  "source_config": "configs/tonguexpert_rsi_v1.yaml",
+  "output_dir": "outputs/tonguexpert_supplemental_test_v1",
+  "models": ["vit_b_16", "resnet50", "efficientnet_v2_s"],
+  "seed": 42,
+  "epoch": 100,
+  "batch_size": 8,
+  "precision": "fp32",
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 20261114,
+  "scope": "User-authorized supplemental comparison of previously development-selected pipelines; original sealed model selection and target outcome remain unchanged."
+}

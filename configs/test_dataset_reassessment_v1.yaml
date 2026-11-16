@@ -1,0 +1,73 @@
+scope: test_annotation_completeness_audit
+output_dir: outputs/test_dataset_reassessment_v1
+baseline_config: configs/tongue_features.yaml
+cohort_manifest: data/independent_equal_v1/TonguExpertDatabase.csv
+holdout_manifest: data/tonguexpert_holdout_v1/all_manifest.csv
+holdout_metadata: data/tonguexpert_holdout_v1/metadata.json
+current_rsi_protocol: outputs/tonguexpert_rsi_v1/protocol.json
+requirements:
+  observed_human_labels_for_all_four_tasks_per_image: true
+  tcm_physician_annotation_evidence_required: true
+  original_category_semantics_required: true
+  no_training_or_validation_exposure: true
+  no_model_generated_ground_truth: true
+  no_unknown_to_negative_conversion: true
+  subject_and_image_overlap_audit_required: true
+selected_strategy: search_external_dataset
+adoption_enabled: false
+candidates:
+  - id: BUCM_SSCNet
+    primary_url: https://journals.sagepub.com/doi/10.1177/20552076251343696
+    annotation_evidence: three_professional_TCM_physicians_initial_plus_two_independent_reviews
+    physician_annotation_verified_from_primary: true
+    reported_images: 1500
+    reported_subjects: 774
+    reported_tasks: [body_color_light_red_pale_red, coating_white_yellow, thickness_thin_thick, cracks_present_absent, toothmarks_present_absent]
+    exact_four_task_compatibility: false
+    blocker: presence_is_not_severity_and_color_classes_differ
+    decision: not_adopted
+  - id: TongueAtlas4K
+    primary_url: https://github.com/zijie8247/MIRNet
+    paper_url: https://arxiv.org/html/2511.10013v1
+    record_id: 17557646
+    annotation_evidence: author_reports_certified_TCM_experts_and_senior_traditional_medicine_adjudication
+    physician_annotation_verified_from_primary: false
+    credential_note: expert_curated_is_supported_but_full_annotator_physician_credentials_not_confirmed
+    reported_images: 4000
+    exact_four_task_compatibility: null
+    blocker: actual_labels_and_access_not_verified_and_22_label_ontology_not_the_current_severity_tasks
+    decision: metadata_candidate_only_not_adopted
+  - id: TCM_Tongue_existing_shezhen
+    primary_url: https://arxiv.org/abs/2507.18288
+    data_url: https://datadryad.org/dataset/doi:10.5061/dryad.1c59zw48r
+    annotation_evidence: author_reports_labels_verified_by_licensed_TCM_practitioners
+    physician_annotation_verified_from_primary: true
+    reported_images: 6719
+    exact_four_task_compatibility: false
+    blocker: native_positive_boxes_do_not_supply_complete_four_categorical_targets_or_absence_truth
+    decision: not_adopted
+  - id: CMUH_tongue_features
+    primary_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0296070
+    annotation_evidence: TCM_expert_annotation_based_on_physician_reports_and_senior_physician_criteria
+    physician_annotation_verified_from_primary: true
+    reported_images: 764
+    exact_four_task_compatibility: false
+    blocker: restricted_hospital_data_and_detection_presence_not_current_four_tasks
+    decision: not_adopted
+  - id: TongueDx
+    primary_url: https://github.com/tonguedx/tonguedx
+    annotation_evidence: not_fully_checked_in_this_audit
+    physician_annotation_verified_from_primary: false
+    reported_images: 5109
+    exact_four_task_compatibility: false
+    blocker: request_form_required_and_eight_binary_attributes_not_severity_tasks
+    decision: not_adopted
+  - id: Kampo_education_2021
+    primary_url: https://www.frontiersin.org/journals/medical-technology/articles/10.3389/fmedt.2021.760542/full
+    annotation_evidence: five_Japanese_Kampo_medicine_specialists
+    physician_annotation_verified_from_primary: false
+    credential_note: Kampo_specialists_are_not_automatically_verified_as_the_requested_TCM_physicians
+    reported_images: 125
+    exact_four_task_compatibility: null
+    blocker: no_direct_raw_data_release_found_and_credentials_categories_consensus_missingness_need_review
+    decision: not_adopted

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.cache/
+.venv*/
+node_modules/
+outputs/
+data/
+weights/
+TonguExpertDatabase/
+shezhen_datasets1/
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.bmp
+.env
+.env.*

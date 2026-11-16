@@ -1,0 +1,28 @@
+scope: independent_sources_formal
+training_enabled: true
+mixed_config: configs/mixed_tongue_3000.yaml
+trial_config: configs/independent_trial336_v1.yaml
+seed: 42
+models: [vit_b_16, resnet50, efficientnet_v2_s, convnext_tiny]
+sources: [TonguExpertDatabase, shezhen_datasets1]
+data_dir: data/independent_equal_v1
+output_dir: outputs/independent_formal336_v1
+equal_samples:
+  train: 1284
+  val: 143
+preprocessing:
+  image_size: [336, 336]
+checkpoints: [20, 100]
+training:
+  epochs: 100
+  batch_size: 8
+  precision: auto
+  warmup_epochs: 0
+  scheduler_horizon: 100
+  backbone_lr: 0.00001
+  head_lr: 0.001
+  weight_decay: 0.0001
+  cosine_min_ratio: 0.1
+  grad_clip_norm: 1.0
+  num_workers: 0
+  resume_interval: 1

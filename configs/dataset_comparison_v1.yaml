@@ -1,0 +1,24 @@
+base_config: configs/mixed_tongue_3000.yaml
+training_enabled: true
+protocol: paired_sources_v1
+seeds: [42]
+models: [vit_b_16, resnet50, efficientnet_v2_s, convnext_tiny]
+data_dir: data/dataset_comparison_v1
+output_dir: outputs/dataset_comparison_v1
+checkpoints: [20, 100]
+native_batch_size: 4
+expected_updates_per_epoch: 354
+training:
+  epochs: 100
+  warmup_epochs: 5
+  batch_size: 4
+  physical_microbatch_size: 4
+  min_microbatch_size: 1
+  cosine_min_ratio: 0.1
+  resume_interval: 1
+  precision: auto
+  backbone_lr: 0.00001
+  head_lr: 0.001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  num_workers: 0

@@ -1,0 +1,50 @@
+{
+  "selection": "Development-selected pipeline per model; fixed seed42 epoch100; no test-based reselection",
+  "primary_model": "convnext_tiny",
+  "image_size": [
+    336,
+    336
+  ],
+  "checkpoints": [
+    {
+      "model": "vit_b_16",
+      "file": "checkpoints/vit_b_16.pt",
+      "sha256": "bd2454208292fa3b7d4693f53b43366f0756883c03b0cd2a75788246ebf81b42",
+      "bytes": 344811542,
+      "seed": 42,
+      "epoch": 100,
+      "proposal": "H_combo3",
+      "source": "outputs/tonguexpert_rsi_v1/runs/confirmation_batch8/vit_b_16/H_combo3/seed42_fold0/epoch100.pt"
+    },
+    {
+      "model": "resnet50",
+      "file": "checkpoints/resnet50.pt",
+      "sha256": "fe70b9238f9d2fd8d4f457c1a9f5ba33f94a2d39eff5d890420bdc8d6e37a674",
+      "bytes": 95813230,
+      "seed": 42,
+      "epoch": 100,
+      "proposal": "H_combo3",
+      "source": "outputs/tonguexpert_rsi_v1/runs/confirmation_batch8/resnet50/H_combo3/seed42_fold0/epoch100.pt"
+    },
+    {
+      "model": "efficientnet_v2_s",
+      "file": "checkpoints/efficientnet_v2_s.pt",
+      "sha256": "bd91774f37d99d128d84cb28bfe2d5ba56865d595c9d4544b0569d98c865f150",
+      "bytes": 82697120,
+      "seed": 42,
+      "epoch": 100,
+      "proposal": "H_combo3",
+      "source": "outputs/tonguexpert_rsi_v1/runs/confirmation_batch8/efficientnet_v2_s/H_combo3/seed42_fold0/epoch100.pt"
+    },
+    {
+      "model": "convnext_tiny",
+      "file": "checkpoints/convnext_tiny.pt",
+      "sha256": "5b96c7c440267689340c18e9afcc29353489d6496930ca020ad3efada659b86d",
+      "bytes": 112153336,
+      "seed": 42,
+      "epoch": 100,
+      "proposal": "baseline",
+      "source": "outputs/tonguexpert_rsi_v1/runs/confirmation_batch8/convnext_tiny/baseline/seed42_fold0/epoch100.pt"
+    }
+  ]
+}

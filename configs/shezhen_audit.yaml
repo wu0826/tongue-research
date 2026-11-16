@@ -1,0 +1,13 @@
+dataset_dir: shezhen_datasets1/shezhen datasets
+coco_dir: shezhenv3-coco/shezhenv3-coco
+yolo_dir: shezhenv3-txt
+xml_dir: shezhenv3-xml/shezhenv3-xml
+yolo_config: shezhenv3-txt/shezhenv3-txt.yaml
+tonguexpert_manifest: data/tonguexpert_holdout_v1/all_manifest.csv
+old_manifest: data/split_manifest.csv
+near_hash_threshold: 6
+bbox_tolerance_pixels: 2.0
+output_dir: outputs/shezhen_audit
+source_dataset_url: https://datadryad.org/dataset/doi:10.5061/dryad.1c59zw48r
+source_paper_url: https://arxiv.org/abs/2507.18288
+training_enabled: false
