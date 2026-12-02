@@ -1,0 +1,47 @@
+workbook: "~/Downloads/tongue_features_體質2511119_閾值0.8.xlsx"
+image_root: "~/Desktop/tongue-dataset"
+sources:
+  "300": image-300/dataset
+  "375(303)": images-375
+  "42": images-42
+mirrored_source: images-42/images
+rule_sheet: 體質X舌診
+phenotypes: [舌紅絳, 舌淡白, 舌紫黯, 無苔, 苔白, 苔黃, 苔薄, 苔厚, 舌體胖大, 舌體瘦癟, 有齒痕, 有裂紋]
+classes: [平和, 氣虛, 陽虛, 陰虛, 痰濕, 濕熱, 血瘀, 氣鬱]
+historical_images: TonguExpertDatabase/TongueImage/Raw
+historical_development_registry: data/independent_equal_v1/TonguExpertDatabase.csv
+historical_protected_registry: data/tonguexpert_holdout_v1/all_manifest.csv
+reference_label_origin: manual_user_confirmed
+reference_label_independence: unverified
+rule_origin_independence: unverified
+near_hash_threshold: 6
+output_dir: outputs/constitution_ensemble_v1
+members: [convnext_tiny, vit_b_16, resnet50, efficientnet_v2_s]
+split:
+  seed: 42
+  dev_fraction: 0.2
+  test_fraction: 0.2
+  allocation_candidates: 32
+  folds: 3
+training:
+  seeds: [42, 43, 44]
+  test_seed: 42
+  head_epochs: 50
+  fine_tune_epochs: 20
+  phenotype_lr: 0.001
+  constitution_lr: 0.0001
+  fine_tune_block_lr: 0.00001
+  fine_tune_head_lr: 0.0001
+  fine_tune_cosine_min_ratio: 0.1
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  head_batch_size: 16
+  image_batch_size: 8
+  device: cuda:0
+  heads_device: cuda
+  cpu_threads: 2
+  normalization: cuda_from_uint8
+  fine_tune_amp: false
+bootstrap:
+  seed: 20261127
+  replicates: 2000

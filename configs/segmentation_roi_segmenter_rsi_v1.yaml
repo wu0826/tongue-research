@@ -1,0 +1,6 @@
+parent_run: outputs/segmentation_roi_rsi_v1
+output_dir: outputs/segmentation_roi_segmenter_rsi_v1
+seed: 42
+variants: {}
+reference_mask: false
+alternate_segmenters: [deeplabv3_resnet50, segformer_b0, transunet]

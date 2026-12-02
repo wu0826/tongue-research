@@ -1,0 +1,12 @@
+base_config: configs/segmentation_rsi_v1.yaml
+classification_models: [convnext_tiny]
+runtime:
+  device: cpu
+  cpu_threads: 1
+  interop_threads: 1
+output: outputs/segmentation_rsi_baseline_check/development_methods.json
+segmenters:
+  - model: segformer_b0
+    report: outputs/segmentation_rsi_v1/development_methods.json
+  - model: yolo11s_seg
+    report: outputs/segmentation_rsi_20epochs/segmentation_methods.json

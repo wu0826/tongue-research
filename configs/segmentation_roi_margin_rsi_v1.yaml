@@ -1,0 +1,7 @@
+parent_run: outputs/segmentation_roi_rsi_v1
+output_dir: outputs/segmentation_roi_margin_rsi_v1
+seed: 42
+variants:
+  four_sides_10: {x_margin: 0.10, y_margin: 0.10}
+  four_sides_15: {x_margin: 0.15, y_margin: 0.15}
+  wider_sides_10: {x_margin: 0.10, y_margin: 0.05}

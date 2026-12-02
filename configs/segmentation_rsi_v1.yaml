@@ -1,0 +1,30 @@
+source_config: configs/tongue_features.yaml
+local_dependencies: .cache/segmentation-rsi/deps
+scratch_directory: .cache/segmentation-rsi
+split: historical_tonguexpert_holdout
+seed: 42
+segmentation:
+  models: [yolo11s_seg, deeplabv3_resnet50, segformer_b0, transunet]
+  epochs: 8
+  batch_size: 12
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  mask_threshold: 0.5
+  detection_confidence: 0.25
+  preprocessing:
+    image_size: [224, 224]
+    resize_mode: letterbox
+    normalize: false
+    mask_threshold: 128
+    augmentations: {flip: true}
+  yolo_initialization:
+    path: C:/Users/abc09/Downloads/tongue_diagnosis-20260728T133247Z-1-001/tongue_diagnosis/yolo11s-seg.pt
+    sha256: 1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3
+    source: https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11s-seg.pt
+classification:
+  batch_size: 8
+  background_rgb: [0, 0, 0]
+  roi_margin: 0.05
+  wide_roi_margin: 0.10
+  edge_dilation_ratio: 0.02
+  bootstrap_replicates: 2000

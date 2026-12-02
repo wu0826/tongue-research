@@ -1,0 +1,7 @@
+ensemble_config: configs/tonguexpert_ensemble_v1.yaml
+roi_report: outputs/segmentation_roi_rsi_v1/development_methods.json
+four_segmenter_report: outputs/segmentation_roi_four_segmenters_20epochs/development_methods.json
+baseline_check_report: outputs/segmentation_rsi_baseline_check/development_methods.json
+excluded_member: resnet50
+output: outputs/peer_review_revision_v1/reanalysis.json
+

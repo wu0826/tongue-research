@@ -1,0 +1,20 @@
+base_config: configs/segmentation_rsi_v1.yaml
+segmentation_report: outputs/segmentation_rsi_20epochs/segmentation_methods.json
+output_dir: outputs/segmentation_roi_rsi_v1
+classifier: convnext_tiny
+segmenter: yolo11s_seg
+seeds: [42, 43, 44]
+out_of_fold_splits: 3
+runtime:
+  cpu_threads: 2
+  interop_threads: 1
+training:
+  epochs: 20
+  batch_size: 8
+  precision: bf16
+  backbone_lr: 0.00001
+  head_lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+  cosine_min_ratio: 0.1
+  dual_view_initial_logit: -2.0

@@ -1,0 +1,5 @@
+ensemble_directory: outputs/tonguexpert_ensemble_v1
+fixed_crop_report: outputs/segmentation_rsi_baseline_check/development_methods.json
+roi_parent_report: outputs/segmentation_roi_rsi_v1/development_methods.json
+roi_expanded_report: outputs/segmentation_roi_four_segmenters_20epochs/development_methods.json
+output: outputs/crop_review_verification/development_evidence.json

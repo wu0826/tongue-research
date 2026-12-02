@@ -1,0 +1,3 @@
+parent_run: outputs/segmentation_roi_rsi_v1
+output_dir: outputs/segmentation_roi_four_segmenters_20epochs
+segmenters: [segformer_b0, transunet, deeplabv3_resnet50]

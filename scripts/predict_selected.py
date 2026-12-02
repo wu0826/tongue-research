@@ -16,7 +16,7 @@ from models.independent_tongue import adapt_vit_resolution
 from models.tongue_transfer import TongueTransferModel, create_backbone
 
 
-def load_selected(model_name, device='cpu'):
+def load_selected(model_name, device='cpu', *, include_reference=False):
     manifest = json.loads((ROOT / 'checkpoints/manifest.json').read_text('utf-8'))
     record = next(row for row in manifest['checkpoints'] if row['model'] == model_name)
     checkpoint = ROOT / record['file']
@@ -35,7 +35,14 @@ def load_selected(model_name, device='cpu'):
     model = TongueTransferModel(backbone, {key: len(spec['classes']) for key, spec in baseline['tasks'].items()},
                                dropout=config['training']['dropout'])
     model.load_state_dict(state['model_state'], strict=True)
-    return model.to(device).eval(), config, baseline['tasks']
+    loaded = (model.to(device).eval(), config, baseline['tasks'])
+    if include_reference:
+        return (*loaded, {
+            'checkpoint_sha256': actual,
+            'evaluation_kind': state['evaluation_kind'],
+            'validation': state['history'][-1]['val'],
+        })
+    return loaded
 
 
 def main():

@@ -1,0 +1,7 @@
+base_config: configs/segmentation_rsi_v1.yaml
+segmentation:
+  epochs: 20
+runtime:
+  cpu_threads: 2
+  interop_threads: 1
+output_dir: outputs/segmentation_rsi_20epochs

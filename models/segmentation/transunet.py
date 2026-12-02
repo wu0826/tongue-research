@@ -13,7 +13,9 @@ class InterpolatedPositionEmbedding(nn.Module):
     def __init__(self, channels: int, base_grid_size: tuple[int, int] = (14, 14)) -> None:
         super().__init__()
         self.embedding = nn.Parameter(torch.zeros(1, channels, *base_grid_size))
-        nn.init.trunc_normal_(self.embedding, std=0.02)
+        # The former default truncation bounds were 100 standard deviations apart.
+        # Direct normal sampling preserves the intended scale and avoids inverse-erf endpoints.
+        nn.init.normal_(self.embedding, std=0.02)
 
     def forward(self, x: Tensor) -> Tensor:
         if x.shape[-2:] == self.embedding.shape[-2:]:

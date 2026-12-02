@@ -25,15 +25,9 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def prepare(config, root):
-    root = Path(root)
+def scan_source(config, root):
+    """Read the released data and compute image groups without writing a manifest."""
     settings = config['source']
-    destination = root / settings['manifest_dir']
-    if (destination / 'metadata.json').exists():
-        _, metadata = load_feature_registry(config, root)
-        return metadata
-    if destination.exists() and any(destination.iterdir()):
-        raise FileExistsError('Incomplete holdout directory; choose a new version rather than overwrite it')
     source = root / settings['dataset_dir']
     manual_path = source / settings['manual_labels']
     with manual_path.open(encoding='utf-8-sig') as handle:
@@ -98,6 +92,23 @@ def prepare(config, root):
     assignments = grouped_three_way_split(group_ids, one_hot, known, test_count, val_count, test_known, val_known, config['seed'])
     for index, row in enumerate(records):
         row.update(group_id=group_ids[index], split=assignments[index])
+    return records, known, hashes, pairs, exact, len(manual_rows)
+
+
+def prepare(config, root):
+    root = Path(root)
+    settings = config['source']
+    destination = root / settings['manifest_dir']
+    if (destination / 'metadata.json').exists():
+        _, metadata = load_feature_registry(config, root)
+        return metadata
+    if destination.exists() and any(destination.iterdir()):
+        raise FileExistsError('Incomplete holdout directory; choose a new version rather than overwrite it')
+    records, known, hashes, pairs, exact, manual_count = scan_source(config, root)
+    assignments = [row['split'] for row in records]
+    group_ids = [row['group_id'] for row in records]
+    total = len(records)
+    manual_path = root / settings['dataset_dir'] / settings['manual_labels']
     original = yaml.safe_load((root / config['original_config']).read_text(encoding='utf-8'))
     original_sources = {'split': original['dataset']['split_manifest'],
                         'classification_labels': original['classification']['labels_manifest'],
@@ -140,7 +151,7 @@ def prepare(config, root):
               for task, specification in config['tasks'].items()}
     if any(not all(values) for task in counts.values() for values in task.values()):
         raise ValueError('At least one class is absent from a split')
-    audit = {'total_images': total, 'manual_labelled_images': count_known,
+    audit = {'total_images': total, 'manual_labelled_images': len(labelled),
              'all_split_counts': dict(Counter(assignments)),
              'labelled_split_counts': dict(Counter(row['split'] for row in labelled)),
              'cross_split_intersections': intersections, 'near_candidates': pairs,
@@ -158,7 +169,7 @@ def prepare(config, root):
     write_csv(destination / 'all_manifest.csv', records)
     write_csv(destination / 'manifest.csv', labelled)
     (destination / 'leakage_audit.json').write_text(json.dumps(audit, indent=2, ensure_ascii=False), encoding='utf-8')
-    metadata = {'manual_rows': len(manual_rows), 'samples': count_known, 'train': sum(row['split'] == 'train' for row in labelled),
+    metadata = {'manual_rows': manual_count, 'samples': len(labelled), 'train': sum(row['split'] == 'train' for row in labelled),
                 'val': sum(row['split'] == 'val' for row in labelled), 'test': sum(row['split'] == 'test' for row in labelled),
                 'full_samples': total, 'all_split_counts': audit['all_split_counts'],
                 'manual_labels_sha256': file_digest(manual_path), 'manifest_sha256': file_digest(destination / 'manifest.csv'),

@@ -19,6 +19,16 @@ python -B scripts/predict_selected.py --model convnext_tiny --image C:/path/to/i
 
 推論入口不需要原始資料集或 ImageNet 權重。輸出為苔色、舌色、裂紋與齒痕四項 categorical 特徵；裂紋／齒痕只有 light／severe，不能推論未標註的 absence，也不輸出體質或臨床診斷。
 
+## Codex Cloud
+
+將私有 GitHub repository `wu0826/tongue-research` 加入 Codex Cloud 環境。從 repository 根目錄執行下列安裝指令。環境需有 Git LFS，以及支援 `venv` 的 Python 3.11 或 `uv`。
+
+```bash
+bash scripts/setup_codex_cloud.sh
+```
+
+腳本將 CPU 版 PyTorch 與共用依賴安裝至 `.venv-codex`，透過 Git LFS 取回四份權重，驗證 SHA256、strict state 載入和合成輸入 forward。後續使用 `.venv-codex/bin/python` 執行 Python 指令。本機 CUDA 環境使用 `environment.yml`。重訓、資料依賴測試和選用的分割／報表流程需要依各入口補齊資料與依賴。
+
 ## 訓練
 
 `scripts/` 保留訓練、資料準備、評估及其相依入口；`models/`、`datasets/`、`trainers/`、`evaluators/` 與 `configs/` 保留原實作。`tests/` 為訓練協定與資料處理測試。數值程式未因清理而修改。原 YOLO 類別字典移至 `configs/shezhen_native_classes.yaml`，只調整 annotation policy 的讀取路徑，20 類定義不變。

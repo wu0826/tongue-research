@@ -1,0 +1,23 @@
+members: [convnext_tiny, vit_b_16, resnet50, efficientnet_v2_s]
+baseline: convnext_tiny
+source_config: configs/tongue_features.yaml
+checkpoint_manifest: checkpoints/manifest.json
+development_evidence: outputs/segmentation_roi_fissure_diagnostic_v1/diagnostic.json
+development_evidence_sha256: 9797fe2759b1602db5abd3b3134f038d9041b7add6b1c63ba391177f55916423
+development_count: 143
+development_known: {coating_color: 34, body_color: 31, fissure: 51, toothmark: 58}
+output_dir: outputs/tonguexpert_ensemble_v1
+seed: 42
+folds: 3
+runtime:
+  device: 'cuda:0'
+  batch_size: 8
+  cpu_threads: 2
+  interop_threads: 1
+  normalization: cuda_from_uint8
+solver: {max_iterations: 2000, tolerance: 1.0e-8, line_search_steps: 40}
+selection:
+  min_accuracy_gain: 0.01
+  max_macro_recall_drop: 0.03
+  numerical_tolerance: 1.0e-12
+bootstrap_replicates: 2000

@@ -9,6 +9,7 @@ dependencies:
   - scikit-learn=1.5
   - matplotlib=3.9
   - pillow=11
+  - openpyxl=3.1
   - pyyaml=6.0
   - tqdm=4.66
   - pip:
